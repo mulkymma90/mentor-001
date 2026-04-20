@@ -1,0 +1,270 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #d4af37, #f8e8c7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    color: #333;
+}
+
+.card {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 45px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 2s ease;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    animation: zoomIn 1.5s ease;
+}
+
+.cake-container {
+    margin: 80px auto 40px;
+    position: relative;
+    width: 200px;
+    height: 120px;
+    animation: cakeFloat 3s ease-in-out infinite, fadeInScale 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.plate {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 20px;
+    background: #f0ece1;
+    border-radius: 50%;
+    box-shadow: 0 10px 10px rgba(0,0,0,0.1), inset 0 -3px 5px rgba(0,0,0,0.1);
+    border: 2px solid #d4af37;
+}
+
+.cake {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 90px;
+    background: #ffb3c1;
+    border-radius: 10px 10px 0 0;
+    box-shadow: inset 0 -20px #ff94a2;
+    z-index: 10;
+}
+
+.cake::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: #ff94a2;
+}
+
+.frosting {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 25px;
+    background: white;
+    border-radius: 10px 10px 5px 5px;
+    z-index: 2;
+}
+
+.drip {
+    position: absolute;
+    top: 15px;
+    width: 12px;
+    background: white;
+    border-radius: 10px;
+    z-index: 2;
+}
+
+.candle {
+    width: 12px;
+    height: 35px;
+    background: repeating-linear-gradient(
+        45deg,
+        white,
+        white 5px,
+        #f44336 5px,
+        #f44336 10px
+    );
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.flame {
+    width: 14px;
+    height: 22px;
+    background: #ffc107;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: flicker 0.3s infinite alternate;
+    box-shadow: 0 0 10px #ffc107, 0 0 20px #ff9d00;
+}
+
+.btn {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #a67c00;
+    color: white;
+    cursor: pointer;
+    font-size: 1em;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background: #8b6f1e;
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    animation: fall 5s linear infinite;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@keyframes flicker {
+    from {
+        transform: translateX(-50%) scale(1);
+    }
+
+    to {
+        transform: translateX(-50%) scale(1.3);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.5);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes cakeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Message Page Specific Styles */
+body.message-page {
+    overflow: auto;
+    height: auto;
+    min-height: 100vh;
+    display: block;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.message-card {
+    margin: 0 auto;
+    max-width: 800px;
+    padding: 50px;
+}
+
+.message-card h1 {
+    color: #8b6f1e;
+    margin-bottom: 20px;
+}
+
+.message-card p {
+    font-size: 1.2em;
+    line-height: 1.8;
+    color: #444;
+    text-align: justify;
+}
+
+.message-card .btn {
+    margin-top: 30px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .card {
+        padding: 30px 20px;
+        margin: 20px;
+        max-width: calc(100% - 40px);
+    }
+    
+    .message-card {
+        padding: 30px 20px;
+    }
+
+    h1, .message-card h1 {
+        font-size: 1.8em;
+    }
+
+    .cake-container {
+        margin: 60px auto 30px;
+        transform: scale(0.85);
+    }
+
+    .message-card p {
+        font-size: 1em;
+        line-height: 1.6;
+    }
+    
+    body.message-page {
+        padding: 20px 10px;
+    }
+}
